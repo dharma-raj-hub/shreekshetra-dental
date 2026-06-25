@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Shreekshetra Dental Clinic</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- FAVICON -->
+<link rel="icon" type="image/png" href="favicon.png.jpeg">
+<link rel="apple-touch-icon" href="favicon.png">
+
+  <style>
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox__img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 1rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,.5);
+      animation: lightbox-in .3s ease;
+    }
+
+    @keyframes lightbox-in {
+      from { opacity: 0; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .lightbox__close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .lightbox__close:hover {
+      background: rgba(255,255,255,.25);
+    }
+
+    .lightbox__prev,
+    .lightbox__next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .lightbox__prev { left: 1.5rem; }
+    .lightbox__next { right: 1.5rem; }
+
+    .lightbox__prev:hover,
+    .lightbox__next:hover {
+      background: rgba(255,255,255,.25);
+    }
+
+    .lightbox__counter {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,.7);
+      font-size: .875rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== GALLERY GRID ===== */
+    .gallery__grid {
+      columns: 3;
+      column-gap: 1.25rem;
+    }
+
+    .gallery__item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform .3s;
+    }
+
+    .gallery__item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 40px rgba(26,58,107,.2);
+    }
+
+    .gallery__item img {
+      width: 100%;
+      display: block;
+      transition: transform .4s;
+    }
+
+    .gallery__item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery__item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,58,107,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .gallery__item-overlay i {
+      font-size: 2rem;
+      color: white;
+    }
+
+    .gallery__item:hover .gallery__item-overlay {
+      opacity: 1;
+    }
+
+    /* ===== PLACEHOLDER ITEMS ===== */
+    .gallery__placeholder {
+      background: linear-gradient(135deg, var(--first-color-bg), #dbeafe);
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      color: var(--first-color);
+      border: 2px dashed var(--border-color);
+    }
+
+    .gallery__placeholder i { font-size: 2.5rem; opacity: .4; }
+    .gallery__placeholder span { font-size: .75rem; opacity: .5; }
+
+    @media screen and (max-width: 768px) {
+      .gallery__grid { columns: 2; }
+      .lightbox__prev { left: .5rem; }
+      .lightbox__next { right: .5rem; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .gallery__grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">
+        <img src="images/logo.png.jpeg" alt="Logo" class="nav__logo-img">
+        <span>Shreekshetra <br><small>Dental Clinic</small></span>
+      </a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="about.html" class="nav__link">About</a></li>
+          <li><a href="services.html" class="nav__link">Services</a></li>
+          <li><a href="gallery.html" class="nav__link active-link">Gallery</a></li>
+          <li><a href="index.html#hours" class="nav__link">Timings</a></li>
+          <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+        </ul>
+        <div class="nav__close" id="nav-close">
+          <i class="ri-close-line"></i>
+        </div>
+      </div>
+      <div class="nav__actions">
+        <a href="tel:9938464019" class="nav__btn">
+          <i class="ri-phone-line"></i> Call Now
+        </a>
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="container">
+        <span class="section__subtitle">Our Work</span>
+        <h1>Patient <span>Gallery</span></h1>
+        <p>Real smiles transformed by Dr. Sumanta Sourav</p>
+        <div class="page-hero__breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Gallery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <section class="section" style="background: var(--body-color);">
+      <div class="container">
+
+        <div class="gallery__grid" id="gallery-grid">
+
+          <!-- ================================
+            HOW TO ADD PHOTOS:
+            1. Save photos in images/ folder
+            2. Copy one <div class="gallery__item"> block
+            3. Change the src to your image name
+            4. That's it! Add as many as you want!
+          ================================ -->
+
+          <div class="gallery__item" onclick="openLightbox(0)">
+            <img src="images/gallery-1.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          <div class="gallery__item" onclick="openLightbox(1)">
+            <img src="images/gallery-2.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          <div class="gallery__item" onclick="openLightbox(2)">
+            <img src="images/gallery-3.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          <div class="gallery__item" onclick="openLightbox(3)">
+            <img src="images/gallery-4.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          <div class="gallery__item" onclick="openLightbox(4)">
+            <img src="images/gallery-5.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          <div class="gallery__item" onclick="openLightbox(5)">
+            <img src="images/gallery-6.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>
+
+          
+    <div class="gallery__item" onclick="openLightbox(5)">
+            <img src="images/gallery-7.jpg.jpeg" alt="Patient">
+            <div class="gallery__item-overlay">
+              <i class="ri-zoom-in-line"></i>
+            </div>
+          </div>    
+          
+          <!-- ADD MORE IMAGES BELOW - just copy the block above! -->
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DOCTOR PHOTO -->
+    <section class="doctor-photo section">
+      <div class="container">
+        <div class="doctor-photo__container">
+          <div class="doctor-photo__content">
+            <span class="section__subtitle" style="text-align:left">Meet The Doctor</span>
+            <h2 style="color:white; font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:1rem">
+              Dr. <span style="color:var(--first-color-light)">Sumanta Sourav</span>
+            </h2>
+            <p style="color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:2rem">
+              Every smile in our gallery represents our commitment to excellence. Book your appointment today and let us transform your smile too!
+            </p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap">
+              <a href="index.html#contact" class="btn btn--primary">
+                Book Appointment <i class="ri-calendar-line"></i>
+              </a>
+              <a href="tel:9938464019" style="display:inline-flex; align-items:center; gap:.5rem; color:white; font-weight:600; padding:.875rem 1.75rem; border:2px solid rgba(255,255,255,.3); border-radius:4rem;">
+                <i class="ri-phone-line"></i> 9938464019
+              </a>
+            </div>
+          </div>
+          <div class="doctor-photo__image">
+            <img src="images/dr-sumanta.jpg" alt="Dr. Sumanta Sourav" class="doctor-photo__img">
+            <div class="doctor-photo__badge">
+              <i class="ri-tooth-fill"></i>
+              <span>Dr. Sumanta Sourav</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__container container grid">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo">
+          <img src="images/logo.png.jpeg" alt="Logo" class="footer__logo-img">
+          <span>Shreekshetra <br><small>Dental Clinic</small></span>
+        </a>
+        <p>Your smile is our priority. Quality dental care with a gentle touch in Bhadrak, Odisha.</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/shreekshetra_dental_clinic" target="_blank"><i class="ri-instagram-line"></i></a>
+          <a href="https://wa.me/919938464019" target="_blank"><i class="ri-whatsapp-line"></i></a>
+          <a href="mailto:sumanta.sourav.tkgs@gmail.com"><i class="ri-mail-line"></i></a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Doctor</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#hours">Timings</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="footer__services">
+        <h4>Our Services</h4>
+        <a href="services.html">Teeth Restoration</a>
+        <a href="services.html">Dental Braces</a>
+        <a href="services.html">Dental Implants</a>
+        <a href="services.html">Teeth Extraction</a>
+        <a href="services.html">Kids Dentistry</a>
+        <a href="services.html">Dental X-Ray</a>
+      </div>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p><i class="ri-map-pin-line"></i> Satsang Mandir, beside Green Trends, Samaraipur Bonth Chaka, Bhadrak</p>
+        <p><i class="ri-phone-line"></i> 9938464019</p>
+        <p><i class="ri-mail-line"></i> sumanta.sourav.tkgs@gmail.com</p>
+        <p><i class="ri-time-line"></i> Sun-Wed: 9AM-1PM, 3PM-8PM</p>
+        <p><i class="ri-time-line"></i> Fri-Sat: 3PM-8PM | Thu: Closed</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Shreekshetra Dental Clinic. All rights reserved.</p>
+      <p>Designed by <strong>Dharmaraj Behera</strong></p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" onclick="closeLightbox()">
+      <i class="ri-close-line"></i>
+    </button>
+    <button class="lightbox__prev" onclick="prevImage()">
+      <i class="ri-arrow-left-s-line"></i>
+    </button>
+    <img src="" alt="" class="lightbox__img" id="lightbox-img">
+    <button class="lightbox__next" onclick="nextImage()">
+      <i class="ri-arrow-right-s-line"></i>
+    </button>
+    <div class="lightbox__counter" id="lightbox-counter"></div>
+  </div>
+
+  <a href="#" class="scrollup" id="scroll-up">
+    <i class="ri-arrow-up-line"></i>
+  </a>
+
+  <a href="https://wa.me/919938464019" target="_blank" class="whatsapp__float">
+    <i class="ri-whatsapp-line"></i>
+  </a>
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="main.js"></script>
+  <script>
+    /* ===== LIGHTBOX ===== */
+    const galleryItems = document.querySelectorAll('.gallery__item img');
+    const images = Array.from(galleryItems).map(img => img.src);
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      document.getElementById('lightbox-img').src = images[index];
+      document.getElementById('lightbox-counter').textContent = `${index + 1} / ${images.length}`;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      document.getElementById('lightbox-img').src = images[currentIndex];
+      document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${images.length}`;
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      document.getElementById('lightbox-img').src = images[currentIndex];
+      document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${images.length}`;
+    }
+
+    /* Close on background click */
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    /* Keyboard navigation */
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* Scroll reveal */
+    const sr = ScrollReveal({ origin: 'bottom', distance: '40px', duration: 800, delay: 100 });
+    sr.reveal('.gallery__item', { interval: 80 });
+  </script>
+</body>
+</html>
